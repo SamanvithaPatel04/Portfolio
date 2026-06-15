@@ -1,0 +1,685 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samanvitha Patel — Portfolio</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #ffffff;
+      --bg-secondary: #f5f5f3;
+      --text-primary: #1a1a1a;
+      --text-secondary: #6b6b6b;
+      --text-tertiary: #a0a0a0;
+      --border: rgba(0,0,0,0.1);
+      --border-secondary: rgba(0,0,0,0.18);
+      --green: #1D9E75;
+      --green-light: #E1F5EE;
+      --green-mid: #9FE1CB;
+      --green-dark: #0F6E56;
+      --blue: #3E7CB1;
+      --blue-light: #E4F0FA;
+      --amber: #B9892F;
+      --surface: rgba(255,255,255,0.82);
+      --surface-strong: #ffffff;
+      --grid: rgba(29,158,117,0.08);
+      --shadow-soft: 0 18px 48px rgba(20, 40, 34, 0.08);
+      --shadow-lift: 0 22px 60px rgba(20, 40, 34, 0.14);
+      --radius-md: 8px;
+      --radius-lg: 12px;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #1a1a1a;
+        --bg-secondary: #242424;
+        --text-primary: #f0f0f0;
+        --text-secondary: #a0a0a0;
+        --text-tertiary: #666666;
+        --border: rgba(255,255,255,0.1);
+        --border-secondary: rgba(255,255,255,0.18);
+        --green-light: #0a2e21;
+        --green-mid: #0F6E56;
+        --green-dark: #9FE1CB;
+        --blue: #7DB7EA;
+        --blue-light: rgba(125,183,234,0.12);
+        --amber: #D7B46A;
+        --surface: rgba(36,36,36,0.74);
+        --surface-strong: #202020;
+        --grid: rgba(159,225,203,0.045);
+        --shadow-soft: 0 18px 48px rgba(0,0,0,0.24);
+        --shadow-lift: 0 24px 70px rgba(0,0,0,0.36);
+      }
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background:
+        linear-gradient(180deg, rgba(29,158,117,0.08) 0%, transparent 280px),
+        var(--bg);
+      color: var(--text-primary);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(var(--grid) 1px, transparent 1px),
+        linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+      background-size: 48px 48px;
+      opacity: 0.55;
+      -webkit-mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+      mask-image: linear-gradient(to bottom, #000 0%, transparent 72%);
+    }
+
+    ::selection { background: var(--green-mid); color: var(--text-primary); }
+
+    .port { max-width: 1040px; margin: 0 auto; padding: 0 1.75rem 4.5rem; position: relative; z-index: 1; }
+
+    /* NAV */
+    .nav {
+      display: flex; justify-content: space-between; align-items: center;
+      position: sticky; top: 0; z-index: 10;
+      padding: 1rem 0;
+      border-bottom: 0.5px solid var(--border);
+      margin-bottom: 3.8rem;
+      background: var(--bg);
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      -webkit-backdrop-filter: blur(16px);
+      backdrop-filter: blur(16px);
+    }
+    .nav-name { font-size: 17px; font-weight: 600; color: var(--text-primary); letter-spacing: 0; }
+    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 1.5rem; }
+    .nav-links a {
+      font-size: 13px; color: var(--text-secondary); text-decoration: none;
+      position: relative; transition: color 180ms ease;
+    }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: -6px;
+      height: 1px; background: var(--green);
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 200ms ease;
+    }
+    .nav-links a:hover { color: var(--text-primary); }
+    .nav-links a:hover::after { transform: scaleX(1); }
+    .nav-links a:focus-visible,
+    .btn-primary:focus-visible,
+    .btn-secondary:focus-visible {
+      outline: 2px solid var(--green-mid);
+      outline-offset: 4px;
+    }
+
+    /* HERO */
+    .hero { margin-bottom: 4.25rem; padding: 0.75rem 0 0.75rem; }
+    .hero-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+    }
+    .hero-copy { min-width: 0; }
+    .hero-name {
+      font-size: 64px; font-weight: 650; color: var(--text-primary);
+      line-height: 1.05; letter-spacing: 0; margin-bottom: 0.6rem;
+    }
+    .hero-name span { color: var(--green); }
+    .hero-role {
+      font-size: 24px; color: var(--green); font-weight: 500;
+      line-height: 1.3; margin-bottom: 1.1rem;
+    }
+    .hero-tagline {
+      font-size: 17px; color: var(--text-secondary); line-height: 1.6;
+      max-width: 700px; margin-bottom: 1rem;
+    }
+    .hero-about {
+      max-width: 720px; margin-bottom: 2rem;
+      display: grid; gap: 0.75rem;
+    }
+    .hero-about p {
+      font-size: 14px; color: var(--text-secondary); line-height: 1.65;
+    }
+    .hero-chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 2.2rem; }
+    .chip {
+      font-size: 12px; padding: 4px 12px; border-radius: 99px;
+      border: 0.5px solid var(--border-secondary);
+      color: var(--text-secondary); background: var(--bg-secondary);
+      transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .chip:hover { transform: translateY(-1px); border-color: var(--green-mid); color: var(--text-primary); }
+    .hero-cta { display: flex; gap: 12px; }
+    .btn-primary {
+      font-size: 13px; padding: 9px 20px; border-radius: var(--radius-md);
+      background: var(--green); color: #fff; border: none; cursor: pointer; font-weight: 500;
+      text-decoration: none; display: inline-block;
+      box-shadow: 0 10px 26px rgba(29,158,117,0.22);
+      transition: transform 180ms ease, opacity 180ms ease, box-shadow 180ms ease;
+    }
+    .btn-secondary {
+      font-size: 13px; padding: 9px 20px; border-radius: var(--radius-md);
+      border: 0.5px solid var(--border-secondary); color: var(--text-primary);
+      background: var(--surface);
+      background: color-mix(in srgb, var(--surface) 76%, transparent);
+      cursor: pointer; text-decoration: none; display: inline-block;
+      transition: transform 180ms ease, background 180ms ease, border-color 180ms ease;
+    }
+    .btn-primary:hover { opacity: 0.95; transform: translateY(-1px); box-shadow: 0 14px 32px rgba(29,158,117,0.28); }
+    .btn-secondary:hover { background: var(--bg-secondary); border-color: var(--green-mid); transform: translateY(-1px); }
+
+    /* SECTION */
+    .section { margin-bottom: 4rem; scroll-margin-top: 6rem; }
+    .section-label {
+      position: relative;
+      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 1.8rem;
+      padding-bottom: 0.8rem; border-bottom: 0.5px solid var(--border);
+    }
+    .section-label::after {
+      content: ""; position: absolute; left: 0; bottom: -1px;
+      width: 52px; height: 1.5px; background: var(--green);
+    }
+
+    /* EXPERIENCE */
+    .exp-item {
+      position: relative;
+      display: grid; grid-template-columns: 160px 1fr;
+      gap: 2rem; padding: 1.35rem;
+      border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg);
+      background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .exp-item + .exp-item { margin-top: 1rem; }
+    .exp-item:last-child { border-bottom: 0.5px solid var(--border); }
+    .exp-item::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      top: 1.25rem;
+      bottom: 1.25rem;
+      width: 3px;
+      border-radius: 0 99px 99px 0;
+      background: linear-gradient(180deg, var(--green), var(--blue));
+      opacity: 0.75;
+    }
+    .exp-item:hover { transform: translateY(-2px); border-color: var(--green-mid); box-shadow: var(--shadow-lift); }
+    .exp-date { font-size: 12px; color: var(--text-tertiary); margin-bottom: 4px; }
+    .exp-company { font-size: 13px; font-weight: 500; color: var(--text-secondary); }
+    .exp-loc { font-size: 11px; color: var(--text-tertiary); margin-top: 2px; }
+    .exp-role { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+    .exp-desc { font-size: 13px; color: var(--text-secondary); line-height: 1.65; margin-bottom: 10px; }
+    .exp-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tag {
+      font-size: 11px; padding: 3px 9px; border-radius: var(--radius-md);
+      background: var(--bg-secondary);
+      background: color-mix(in srgb, var(--bg-secondary) 88%, var(--surface-strong));
+      color: var(--text-secondary);
+      border: 0.5px solid var(--border);
+      transition: border-color 180ms ease, color 180ms ease, transform 180ms ease;
+    }
+    .tag:hover { border-color: var(--green-mid); color: var(--text-primary); transform: translateY(-1px); }
+    .tag-green { background: var(--green-light); color: var(--green-dark); border-color: var(--green-mid); }
+
+    /* PROJECTS */
+    .proj-domain { margin-bottom: 1.5rem; }
+    .proj-domain:last-child { margin-bottom: 0; }
+    .proj-domain-label {
+      font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase;
+      color: var(--green); margin-bottom: 0.75rem; font-weight: 600;
+    }
+    .proj-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem; }
+    .proj-card {
+      position: relative; overflow: hidden;
+      background: var(--surface); border: 1.5px solid #5DCAA5;
+      border-radius: var(--radius-lg); padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, box-shadow 200ms ease, border-color 200ms ease;
+    }
+    .proj-card::before {
+      content: ""; position: absolute; inset: 0 0 auto 0; height: 3px;
+      background: linear-gradient(90deg, var(--green), var(--green-mid));
+      opacity: 0.75;
+    }
+    .proj-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lift); border-color: var(--green-mid); }
+    .proj-num { font-size: 11px; color: var(--text-tertiary); margin-bottom: 10px; font-weight: 500; }
+    .proj-title { font-size: 14px; font-weight: 500; margin-bottom: 8px; line-height: 1.4; }
+    .proj-desc { font-size: 12px; color: var(--text-secondary); line-height: 1.6; margin-bottom: 12px; }
+    .proj-tags { display: flex; flex-wrap: wrap; gap: 5px; }
+    .proj-tag {
+      font-size: 10px; padding: 2px 8px; border-radius: var(--radius-md);
+      background: var(--bg-secondary); color: var(--text-secondary);
+      border: 0.5px solid var(--border);
+    }
+
+    /* SKILLS */
+    .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1rem; }
+    .skill-group {
+      background: var(--surface); border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg); padding: 1.25rem;
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .skill-group:first-child { grid-column: 1 / -1; }
+    .skill-group:hover { transform: translateY(-2px); border-color: var(--green-mid); box-shadow: var(--shadow-lift); }
+    .skill-group-label {
+      font-size: 11px; letter-spacing: 0.07em; text-transform: uppercase;
+      color: var(--text-tertiary); margin-bottom: 10px;
+    }
+    .skill-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .skill-chip {
+      font-size: 12px; padding: 4px 10px; border-radius: 99px;
+      background: var(--surface-strong); border: 0.5px solid var(--border); color: var(--text-secondary);
+      transition: transform 180ms ease, border-color 180ms ease, color 180ms ease;
+    }
+    .skill-chip:hover { transform: translateY(-1px); border-color: var(--green-mid); color: var(--text-primary); }
+
+    /* EDUCATION */
+    .edu-row {
+      display: flex; justify-content: space-between; align-items: flex-start;
+      padding: 1.15rem 1.25rem; border: 0.5px solid var(--border);
+      border-radius: var(--radius-lg); background: var(--surface);
+      box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .edu-row + .edu-row { margin-top: 0.85rem; }
+    .edu-row:last-child { border-bottom: 0.5px solid var(--border); }
+    .edu-row:hover { transform: translateY(-2px); border-color: var(--green-mid); box-shadow: var(--shadow-lift); }
+    .edu-school { font-size: 14px; font-weight: 500; margin-bottom: 3px; }
+    .edu-degree { font-size: 13px; color: var(--text-secondary); }
+    .edu-right { text-align: right; }
+    .edu-gpa { font-size: 15px; font-weight: 500; color: var(--green); }
+    .edu-year { font-size: 12px; color: var(--text-tertiary); margin-top: 2px; }
+
+    /* CERTIFICATIONS */
+    .cert-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .cert-item {
+      position: relative;
+      display: flex; flex-direction: column; justify-content: space-between; align-items: flex-start;
+      gap: 1rem; min-height: 118px; padding: 1rem 1.25rem;
+      border: 0.5px solid var(--border); border-radius: var(--radius-lg);
+      background: var(--surface); box-shadow: var(--shadow-soft);
+      transition: transform 200ms ease, border-color 200ms ease, box-shadow 200ms ease;
+    }
+    .cert-item::before {
+      content: "";
+      width: 28px;
+      height: 4px;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--green), var(--blue));
+    }
+    .cert-item:last-child { border-bottom: 0.5px solid var(--border); }
+    .cert-item:hover { transform: translateY(-2px); border-color: var(--green-mid); box-shadow: var(--shadow-lift); }
+    .cert-name { font-size: 14px; font-weight: 500; color: var(--text-primary); }
+    .cert-provider { font-size: 12px; color: var(--text-secondary); white-space: nowrap; }
+
+    /* FOOTER */
+    .footer {
+      padding-top: 2rem; border-top: 0.5px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .footer-left { font-size: 13px; color: var(--text-secondary); }
+    .footer-links { display: flex; gap: 1rem; }
+    .footer-links a {
+      font-size: 13px; color: var(--text-secondary);
+      text-decoration: none; display: flex; align-items: center; gap: 5px;
+    }
+    .footer-links a:hover { color: var(--text-primary); }
+
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+      .hero-name,
+      .hero-role,
+      .hero-tagline,
+      .hero-about,
+      .hero-chips,
+      .hero-cta,
+      .section {
+        animation: fade-up 620ms ease both;
+      }
+      .hero-name { animation-delay: 70ms; }
+      .hero-role { animation-delay: 120ms; }
+      .hero-tagline { animation-delay: 170ms; }
+      .hero-about { animation-delay: 220ms; }
+      .hero-chips { animation-delay: 270ms; }
+      .hero-cta { animation-delay: 320ms; }
+      .section:nth-of-type(2) { animation-delay: 90ms; }
+      .section:nth-of-type(3) { animation-delay: 140ms; }
+      .section:nth-of-type(4) { animation-delay: 190ms; }
+      .section:nth-of-type(5) { animation-delay: 240ms; }
+      .section:nth-of-type(6) { animation-delay: 290ms; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 760px) {
+      .hero-shell { grid-template-columns: 1fr; }
+      .nav { align-items: flex-start; flex-direction: column; gap: 1rem; }
+      .nav-links { justify-content: flex-start; gap: 0.9rem 1rem; }
+      .hero-name { font-size: 48px; }
+      .hero-tagline { font-size: 16px; }
+      .cert-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 600px) {
+      .hero-name { font-size: 38px; }
+      .hero-role { font-size: 20px; }
+      .exp-item { grid-template-columns: 1fr; gap: 0.5rem; }
+      .edu-row { align-items: flex-start; flex-direction: column; gap: 0.35rem; }
+      .edu-right { text-align: left; }
+      .cert-item { align-items: flex-start; flex-direction: column; gap: 0.25rem; }
+      .cert-provider { white-space: normal; }
+      .skills-grid { grid-template-columns: 1fr; }
+      .nav-links { gap: 1rem; }
+      .footer { flex-direction: column; gap: 1rem; text-align: center; }
+    }
+  </style>
+</head>
+<body>
+<div class="port">
+
+  <nav class="nav">
+    <span class="nav-name">Samanvitha Patel</span>
+    <div class="nav-links">
+      <a href="#education">Education</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#skills">Skills</a>
+      <a href="#certifications">Certifications</a>
+      <a href="mailto:spate372@asu.edu">Contact</a>
+    </div>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-shell">
+      <div class="hero-copy">
+        <h1 class="hero-name">Samanvitha Patel</h1>
+        <div class="hero-role">Software Engineer</div>
+        <p class="hero-tagline">I enjoy building software that scales from customer-facing applications and distributed systems to cloud infrastructure and AI-powered solutions.</p>
+
+        <div class="hero-about">
+          <p>Software Engineer with 3+ years of industry experience across full-stack development, backend engineering, and AI/ML. I've contributed to enterprise platforms serving thousands of users, optimized high-performance APIs, and built cloud-native and distributed systems using C#, .NET, Python, Angular, AWS, and modern AI frameworks. I integrate cutting-edge AI tools like Claude Code, OpenAI Codex, and GitHub Copilot into my development workflow to accelerate building and problem-solving</p>
+        </div>
+        <div class="hero-chips">
+          <span class="chip">Backend Engineering</span>
+          <span class="chip">Full-Stack Development</span>
+          <span class="chip">Distributed Systems</span>
+          <span class="chip">Cloud &amp; DevOps</span>
+          <span class="chip">AI/ML Systems</span>
+        </div>
+        <div class="hero-cta">
+          <a href="mailto:spate372@asu.edu" class="btn-primary">Get in touch</a>
+          <a href="https://linkedin.com/in/samanvitha-patel04/" target="_blank" class="btn-secondary">LinkedIn ↗</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="education">
+    <div class="section-label">Education</div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-school">Arizona State University</div>
+        <div class="edu-degree">MS in Computer Software Engineering</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-gpa">3.9 GPA</div>
+        <div class="edu-year">2024 – 2026</div>
+      </div>
+    </div>
+    <div class="edu-row">
+      <div>
+        <div class="edu-school">Bapuji Institute of Engineering and Technology</div>
+        <div class="edu-degree">BE in Information Science</div>
+      </div>
+      <div class="edu-right">
+        <div class="edu-gpa">3.8 GPA</div>
+        <div class="edu-year">2017 – 2021</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-label">Experience</div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jun – Aug 2025</div>
+        <div class="exp-company">Agilysys</div>
+        <div class="exp-loc">Atlanta, US</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Engineering Intern</div>
+        <p class="exp-desc"> Led development of an end-to-end condo booking platform supporting 5,000+ users, reducing manual reservation processing by 40%. Designed and optimized SQL schemas, stored procedures, and secure RESTful APIs, integrated payment gateway services, and reduced query latency by 35%. Established unit and integration testing practices across the .NET and Angular codebase while leveraging AI-assisted development tools to improve code quality and delivery efficiency.</p>
+        <div class="exp-tags">
+          <span class="tag">C#</span><span class="tag">.NET</span><span class="tag">Angular</span><span class="tag">SQL Server</span><span class="tag">REST APIs</span>
+          <span class="tag tag-green">↓40% processing</span><span class="tag tag-green">↓35% latency</span><span class="tag tag-green">5k+ Users</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Aug 2024 – Apr 2025</div>
+        <div class="exp-company">Arizona State Univ.</div>
+        <div class="exp-loc">Tempe, US</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Developer</div>
+        <p class="exp-desc">Built and deployed production AI systems for large-scale product intelligence and retrieval, including a CNN/ViT image classification pipeline achieving 99.47% accuracy across 42K+ SKUs and 8,500 images daily. Designed a multimodal RAG platform using LangChain, LLaMA 2, and GPT-4 Vision serving 1,200+ users with 1.4-second average response times, and scaled a Qwen3-VL vision-language pipeline processing over 320K images monthly.</p>
+        <div class="exp-tags">
+          <span class="tag">PyTorch</span><span class="tag">CNNs</span><span class="tag">ViTs</span><span class="tag">LangChain</span><span class="tag">LLaMA 2</span><span class="tag">GPT-4 Vision</span><span class="tag">Qwen3-VL</span>
+          <span class="tag tag-green">99.47% accuracy</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Nov 2021 – Jul 2024</div>
+        <div class="exp-company">Capgemini</div>
+        <div class="exp-loc">Bangalore, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Developer</div>
+        <p class="exp-desc">Developed McDonald's Ready on Arrival platform using C# and .NET, enabling geofence-triggered order preparation that reduced customer pickup wait times by over 50%. Improved REST API performance by 30% through large-scale load testing and optimization, validating system behavior under 10K+ concurrent users. Investigated and resolved P1/P2 production incidents through root cause analysis and rapid deployments, improving reliability of customer-facing ordering systems.</p>
+        <div class="exp-tags">
+          <span class="tag">C#</span><span class="tag">.NET Framework</span><span class="tag">REST APIs</span><span class="tag">Locust</span><span class="tag">Postman</span>
+          <span class="tag tag-green">↑30% API perf</span><span class="tag tag-green">↓50% Wait Time</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">Jan – Oct 2021</div>
+        <div class="exp-company">Amadeus</div>
+        <div class="exp-loc">Bangalore, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Software Engineer Intern</div>
+        <p class="exp-desc">Developed a machine learning solution for flight-train route prediction using Google Maps API and Random Forest models, achieving 92% accuracy and reducing manual forecasting effort by 70%. Built a scalable React application with Selenium-based automated testing, delivering real-time predictions with 99.9% uptime.</p>
+        <div class="exp-tags">
+          <span class="tag">Python</span><span class="tag">Random Forest</span><span class="tag">React</span><span class="tag">Selenium</span>
+          <span class="tag tag-green">↓70% Manual Effort</span><span class="tag tag-green">99.9% Uptime</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div>
+        <div class="exp-date">May – Aug 2020</div>
+        <div class="exp-company">Centre for Data Science and Applied Machine Learning · BIET</div>
+        <div class="exp-loc">Davangere, India</div>
+      </div>
+      <div>
+        <div class="exp-role">Research Intern</div>
+        <p class="exp-desc">Developed a rumor detection system using Twitter API data, leveraging a Recursive Neural Network to classify true and false information with 83% accuracy. Enhanced model performance through a Branch LSTM architecture that improved contextual understanding of conversation threads and rumor propagation patterns.</p>
+        <div class="exp-tags">
+          <span class="tag">Recursive Neural Network</span><span class="tag">Branch LSTM</span><span class="tag">Twitter API</span>
+          <span class="tag tag-green">83% accuracy</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-label">Projects</div>
+
+    <div class="proj-domain">
+      <div class="proj-domain-label">AI / ML</div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num">01</div>
+          <div class="proj-title">Skinnovation — Neural Network Web App</div>
+          <p class="proj-desc">Clinical decision support prototype for dermatology using a custom CNN with OpenCV. Classifies acne, eczema, and melanoma risk across 12K+ training images at 92.8% accuracy (MCC evaluated). Served 2,500+ users.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">PyTorch</span><span class="proj-tag">CNN</span><span class="proj-tag">OpenCV</span><span class="proj-tag">92.8% accuracy</span><span class="proj-tag">2,500+ users</span>
+          </div>
+        </div>
+
+        <div class="proj-card">
+          <div class="proj-num">02</div>
+          <div class="proj-title">Multimodal RAG for Document QA</div>
+          <p class="proj-desc">Engineered a multimodal RAG platform using Llama 3.2 and hybrid BM25+FAISS retrieval to answer questions across PDFs, DOCX, CSV, and image-based documents. Built a concurrent producer-consumer processing pipeline with mutex synchronization and task queues to scale document extraction, embedding, and retrieval workflows.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Llama 3.2</span><span class="proj-tag">LangChain</span><span class="proj-tag">FAISS + BM25</span><span class="proj-tag">Multimodal RAG</span><span class="proj-tag">Concurrent Processing</span><span class="proj-tag">Python</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-domain">
+      <div class="proj-domain-label">Distributed Systems</div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num">03</div>
+          <div class="proj-title">FaaS Platform — Distributed Pub/Sub</div>
+          <p class="proj-desc"> Architected a Function-as-a-Service platform using Redis Pub/Sub and ZeroMQ to enable asynchronous, event-driven task execution across distributed worker pools. Built fault-tolerant worker services with adaptive load balancing, backpressure control, heartbeat monitoring, and automatic failure recovery for resilient task processing.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Redis</span><span class="proj-tag">ZeroMQ</span><span class="proj-tag">Python</span><span class="proj-tag">Distributed Systems</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-domain">
+      <div class="proj-domain-label">Cloud / DevOps</div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num">04</div>
+          <div class="proj-title">AI-Powered DevOps Assistant</div>
+          <p class="proj-desc">Built an AI-powered DevOps assistant that automated the generation and validation of Terraform and Kubernetes configurations using OpenAI GPT. Containerized with Docker, deployed on AWS EC2, and integrated with GitHub Actions CI/CD and Grafana monitoring to streamline infrastructure provisioning and deployment workflows.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">OpenAI API</span><span class="proj-tag">Terraform</span><span class="proj-tag">Docker</span><span class="proj-tag">AWS EC2</span><span class="proj-tag">CI/CD</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="proj-domain">
+      <div class="proj-domain-label">Backend Systems</div>
+      <div class="proj-grid">
+        <div class="proj-card">
+          <div class="proj-num">05</div>
+          <div class="proj-title">Blog Social Media Platform</div>
+          <p class="proj-desc">Built a scalable social media platform in Go featuring real-time feeds, post creation and editing, and threaded comments. Developed high-performance REST APIs on PostgreSQL, optimized for concurrent workloads, and improved security and responsiveness through JWT authentication, Redis caching, rate limiting, and email verification.</p>
+          <div class="proj-tags">
+            <span class="proj-tag">Go</span><span class="proj-tag">PostgreSQL</span><span class="proj-tag">Redis</span><span class="proj-tag">JWT</span><span class="proj-tag">SendGrid</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-label">Skills</div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <div class="skill-group-label">Core Expertise</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Backend Engineering</span><span class="skill-chip">Full-Stack Development</span><span class="skill-chip">Distributed Systems</span><span class="skill-chip">AI/ML Systems</span><span class="skill-chip">Cloud &amp; DevOps</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Languages</div>
+        <div class="skill-chips">
+          <span class="skill-chip">C#</span><span class="skill-chip">Python</span><span class="skill-chip">Go</span><span class="skill-chip">Java</span><span class="skill-chip">JavaScript</span><span class="skill-chip">C/C++</span><span class="skill-chip">HTML/CSS</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Frameworks</div>
+        <div class="skill-chips">
+          <span class="skill-chip">ASP.NET Core</span><span class="skill-chip">Angular</span><span class="skill-chip">React</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">AI/ML</div>
+        <div class="skill-chips">
+          <span class="skill-chip">Machine Learning</span><span class="skill-chip">Deep Learning</span><span class="skill-chip">Computer Vision</span><span class="skill-chip">Multimodal RAG</span><span class="skill-chip">LLM Integration</span><span class="skill-chip">PyTorch</span><span class="skill-chip">OpenCV</span><span class="skill-chip">LangChain</span><span class="skill-chip">FAISS / BM25</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Databases</div>
+        <div class="skill-chips">
+          <span class="skill-chip">PostgreSQL</span><span class="skill-chip">SQL Server</span><span class="skill-chip">MongoDB</span><span class="skill-chip">DynamoDB</span><span class="skill-chip">Cassandra</span><span class="skill-chip">Elasticsearch</span><span class="skill-chip">Redis</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <div class="skill-group-label">Cloud &amp; DevOps</div>
+        <div class="skill-chips">
+          <span class="skill-chip">AWS</span><span class="skill-chip">Azure</span><span class="skill-chip">GCP</span><span class="skill-chip">Docker</span><span class="skill-chip">Kubernetes</span><span class="skill-chip">Terraform</span><span class="skill-chip">GitHub Actions</span><span class="skill-chip">Jenkins</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certifications">
+    <div class="section-label">Certifications</div>
+    <div class="cert-list">
+      <div class="cert-item">
+        <div class="cert-name">AZ-204: Developing Solutions for Microsoft Azure</div>
+        <div class="cert-provider">Microsoft</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">AZ-900: Microsoft Azure Fundamentals</div>
+        <div class="cert-provider">Microsoft</div>
+      </div>
+      <div class="cert-item">
+        <div class="cert-name">AWS Certified Cloud Practitioner</div>
+        <div class="cert-provider">AWS</div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <span class="footer-left">Built by Samanvitha Patel · 2026</span>
+    <div class="footer-links">
+      <a href="mailto:spate372@asu.edu">✉ Email</a>
+      <a href="https://linkedin.com/in/samanvitha-patel04/" target="_blank">↗ LinkedIn</a>
+    </div>
+  </footer>
+
+</div>
+</body>
+</html>
